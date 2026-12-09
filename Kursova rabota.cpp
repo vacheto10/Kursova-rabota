@@ -8,36 +8,65 @@ using namespace std;
 double Circlearea(double radius);
 double MaxArea(double area[], int n);
 int MaxAreaIndex(double area[], int n);
+void Sort(double area[], double radius[], int n);
+
 
 int main()
 {
+	// въвеждане на брой кръгове
     int n;
-    cout << "Broi krugove" << endl;
+    cout << "Enter the number of circles: ";
     cin >> n;
-	cout << "n = " << n << endl;
+	//cout << "n = " << n << endl;
     double radius[100];
     double area[100];
-	cout << "Radiusi na krugovete" << endl;
+	cout << "Enter the radius of the " << n << " circles:" << endl;
+
+	// въвеждане на радиусите на кръговете
 	for (int i = 0; i < n; i++)
     {
 		cin >> radius[i];
     }
+
+	printf("\n");
+
+	//принтиране на радиусите на кръговете
     for (int i = 0; i < n; i++)
     {
         cout << "Radius " << i + 1 << ": " << radius[i] << endl;
     }
 
+	printf("\n");
+
+    // смятане на лице на кръговете
     for (int i = 0; i < n; i++)
     {
 		area[i] = Circlearea(radius[i]);
     }
+
+	printf("\n");
+
+	// принтиране на лицата на кръговете
     for (int i = 0; i < n; i++)
     {
         cout << "Area " << i + 1 << ": " << area[i] << endl;
     }
+
+	printf("\n");
     
-	cout << "Max area: " << MaxAreaIndex(area, n) << " " << MaxArea(area, n) << endl;
+	cout << "Circle with max area: " << MaxAreaIndex(area, n) << " " << MaxArea(area, n) << endl;
 	//cout << "Index of max area: " << MaxAreaIndex(area, n) << endl;
+
+	printf("\n");
+
+	cout << "Sorted areas: " <<  endl;
+	Sort(area, radius, n);
+	for (int i = 0; i < n; i++)
+	{
+		cout << "Area " << i + 1 << ": " << area[i] << endl;
+	} 
+
+	printf("\n");
 
 }
 double Circlearea(double radius)
@@ -74,6 +103,25 @@ int MaxAreaIndex(double area[], int n)
 		}
 	}
 	return maxIndex + 1;
+}
+
+void Sort(double area[], double radius[], int n)
+{
+	for (int i = 0; i < n - 1; i++)
+	{
+		for (int j = 0; j < n - i - 1; j++)
+		{
+			if (area[j] > area[j + 1])
+			{
+				double temp = area[j];
+				area[j] = area[j + 1];
+				area[j + 1] = temp;
+			/*	double temp2 = radius[j];
+				radius[j] = radius[j + 1];
+				radius[j + 1] = temp2; */
+			}
+		}
+	}
 }
 
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu
